@@ -46,12 +46,12 @@ void inputData(int id[], int kendaraan[], int servis[],
     );
 
     if (kendaraan[i] == 1 && servis[i] == 1) {
-        hargaMin[i] = 70000;
-        hargaMax[i] = 100000;
+        hargaMin[i] = 75000;
+        hargaMax[i] = 150000;
     }
     else if (kendaraan[i] == 1) {
-        hargaMin[i] = 100000;
-        hargaMax[i] = 250000;
+        hargaMin[i] = 300000;
+        hargaMax[i] = 1000000;
     }
     else if (servis[i] == 1) {
         hargaMin[i] = 250000;
@@ -59,7 +59,7 @@ void inputData(int id[], int kendaraan[], int servis[],
     }
     else {
         hargaMin[i] = 300000;
-        hargaMax[i] = 800000;
+        hargaMax[i] = 3500000;
     }
 
     printf("\nData berhasil dimasukkan!\n");
@@ -171,3 +171,71 @@ void sortingData(int id[], int kendaraan[], int servis[],
     printf("\nData berhasil diurutkan!\n");
 }
 
+int main() {
+    int id[100], kendaraan[100], servis[100];
+    int penggunaan[100], km[100], batas[100];
+    int hargaMin[100], hargaMax[100];
+
+    int jumlah = 0, pilihan, hasil;
+
+    while (1) {
+        printf("\n===== SISTEM PENGINGAT SERVIS KENDARAAN =====\n");
+        printf("1. Masukkan Data Kendaraan\n");
+        printf("2. Tampilkan Semua Data\n");
+        printf("3. Urutkan Data Kendaraan\n");
+        printf("4. Cari Data Kendaraan\n");
+        printf("5. Keluar\n");
+        printf("Pilih menu : ");
+        scanf("%d", &pilihan);
+
+        if (pilihan == 1) {
+            if (jumlah < 100) {
+                inputData(id, kendaraan, servis, penggunaan,
+                          km, batas, hargaMin, hargaMax, jumlah);
+
+                jumlah++;
+
+                tampilkanData(id, kendaraan, servis, penggunaan,
+                              km, batas, hargaMin, hargaMax, jumlah);
+            }
+            else {
+                printf("\nKapasitas data penuh!\n");
+            }
+        }
+        else if (pilihan == 2) {
+            tampilkanData(id, kendaraan, servis, penggunaan,
+                          km, batas, hargaMin, hargaMax, jumlah);
+        }
+        else if (pilihan == 3) {
+            if (jumlah == 0)
+                printf("\nBelum ada data untuk diurutkan!\n");
+            else
+                sortingData(id, kendaraan, servis, penggunaan,
+                            km, batas, hargaMin, hargaMax, jumlah);
+        }
+        else if (pilihan == 4) {
+            hasil = cariData(id, jumlah);
+
+            if (hasil != -1) {
+                printf("\nData kendaraan ditemukan!\n");
+
+                tampilkanData(&id[hasil], &kendaraan[hasil],
+                              &servis[hasil], &penggunaan[hasil],
+                              &km[hasil], &batas[hasil],
+                              &hargaMin[hasil], &hargaMax[hasil], 1);
+            }
+            else if (jumlah > 0) {
+                printf("\nData kendaraan tidak ditemukan!\n");
+            }
+        }
+        else if (pilihan == 5) {
+            printf("\nTerima kasih telah menggunakan program!\n");
+            break;
+        }
+        else {
+            printf("\nPilihan tidak valid!\n");
+        }
+    }
+
+    return 0;
+}
