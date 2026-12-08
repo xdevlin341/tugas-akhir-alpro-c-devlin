@@ -1,150 +1,173 @@
 #include <stdio.h>
 
-void menuKendaraan() {
-    printf("\n===== PILIH KENDARAAN =====\n");
-    printf("1. Motor\n");
-    printf("2. Mobil\n");
-    printf("Pilih kendaraan: ");
+int hitungBatas(int kendaraan, int servis, int penggunaan, int km) {
+    int interval[6] = {2000, 3000, 4000, 5000, 7000, 10000};
+
+    if (kendaraan == 1 && servis == 1)
+        return km + interval[penggunaan - 1];
+
+    if (kendaraan == 1 && servis == 2)
+        return km + interval[penggunaan + 2];
+
+    if (kendaraan == 2 && servis == 1)
+        return km + interval[penggunaan + 2];
+
+    return km + interval[penggunaan + 2];
 }
 
-void menuServis() {
-    printf("\n===== PILIH JENIS SERVIS =====\n");
-    printf("1. Ganti Oli\n");
-    printf("2. Servis Mesin\n");
-    printf("Pilih jenis servis: ");
-}
+void inputData(int id[], int kendaraan[], int servis[],
+               int penggunaan[], int km[], int batas[],
+               int hargaMin[], int hargaMax[], int i) {
 
-void menuPenggunaan() {
-    printf("\n===== POLA PENGGUNAAN KENDARAAN =====\n");
-    printf("1. Setiap hari, perjalanan jauh\n");
-    printf("2. Setiap hari, perjalanan dekat\n");
-    printf("3. Jarang digunakan\n");
-    printf("Pilih pola penggunaan: ");
-}
+    id[i] = i + 1;
 
-int hitungBatas(int kendaraan, int jenisServis, int penggunaan) {
-
-    int batas[2][2][3] = {
-        {
-            {1500, 2000, 1800},  // Motor: Ganti Oli
-            {3000, 4000, 3500}   // Motor: Servis Mesin
-        },
-        {
-            {4000, 5000, 4500},  // Mobil: Ganti Oli
-            {8000, 10000, 9000} // Mobil: Servis Mesin
-        }
-    };
-
-    return batas[kendaraan][jenisServis][penggunaan];
-}
-
-int main() {
-
-    int kendaraan, jenisServis, penggunaan;
-    int km, batas, ulang;
-    int hargaMin[2][2] = {
-        {70000, 100000},
-        {250000, 300000}
-    };
-
-    int hargaMax[2][2] = {
-        {100000, 250000},
-        {500000, 800000}
-    };
+    printf("\nID Kendaraan : %d\n", id[i]);
 
     do {
+        printf("Jenis kendaraan (1. Motor / 2. Mobil): ");
+        scanf("%d", &kendaraan[i]);
+    } while (kendaraan[i] < 1 || kendaraan[i] > 2);
 
-        menuKendaraan();
-        scanf("%d", &kendaraan);
+    do {
+        printf("Jenis servis (1. Ganti Oli / 2. Servis Mesin): ");
+        scanf("%d", &servis[i]);
+    } while (servis[i] < 1 || servis[i] > 2);
 
-        while (kendaraan < 1 || kendaraan > 2) {
-            printf("Pilihan tidak valid! Pilih 1 atau 2: ");
-            scanf("%d", &kendaraan);
-        }
+    do {
+        printf("Penggunaan (1. Jauh / 2. Dekat / 3. Jarang): ");
+        scanf("%d", &penggunaan[i]);
+    } while (penggunaan[i] < 1 || penggunaan[i] > 3);
 
-        kendaraan = kendaraan - 1;
+    printf("Kilometer terakhir servis : ");
+    scanf("%d", &km[i]);
 
-        menuServis();
-        scanf("%d", &jenisServis);
+    batas[i] = hitungBatas(
+        kendaraan[i], servis[i], penggunaan[i], km[i]
+    );
 
-        while (jenisServis < 1 || jenisServis > 2) {
-            printf("Pilihan tidak valid! Pilih 1 atau 2: ");
-            scanf("%d", &jenisServis);
-        }
+    if (kendaraan[i] == 1 && servis[i] == 1) {
+        hargaMin[i] = 70000;
+        hargaMax[i] = 100000;
+    }
+    else if (kendaraan[i] == 1) {
+        hargaMin[i] = 100000;
+        hargaMax[i] = 250000;
+    }
+    else if (servis[i] == 1) {
+        hargaMin[i] = 250000;
+        hargaMax[i] = 500000;
+    }
+    else {
+        hargaMin[i] = 300000;
+        hargaMax[i] = 800000;
+    }
 
-        jenisServis = jenisServis - 1;
-
-        menuPenggunaan();
-        scanf("%d", &penggunaan);
-
-        while (penggunaan < 1 || penggunaan > 3) {
-            printf("Pilihan tidak valid! Pilih 1 sampai 3: ");
-            scanf("%d", &penggunaan);
-        }
-
-        penggunaan = penggunaan - 1;
-
-        printf("\nMasukkan kilometer sejak servis terakhir: ");
-        scanf("%d", &km);
-
-        while (km < 0) {
-            printf("Kilometer tidak boleh negatif! Masukkan kembali: ");
-            scanf("%d", &km);
-        }
-
-        batas = hitungBatas(kendaraan, jenisServis, penggunaan);
-
-        printf("\n===== HASIL PEMERIKSAAN KENDARAAN =====\n");
-
-        if (kendaraan == 0) {
-            printf("Kendaraan       : Motor\n");
-        } else {
-            printf("Kendaraan       : Mobil\n");
-        }
-
-        if (jenisServis == 0) {
-            printf("Jenis servis    : Ganti Oli\n");
-        } else {
-            printf("Jenis servis    : Servis Mesin\n");
-        }
-
-        if (penggunaan == 0) {
-            printf("Penggunaan      : Perjalanan jauh\n");
-        } else if (penggunaan == 1) {
-            printf("Penggunaan      : Perjalanan dekat\n");
-        } else {
-            printf("Penggunaan      : Jarang digunakan\n");
-        }
-
-        printf("Jarak tempuh    : %d km\n", km);
-        printf("Batas servis    : %d km\n", batas);
-
-        if (km >= batas) {
-            printf("Sisa kilometer  : 0 km\n");
-            printf("Status          : SEGERA DISERVIS!\n");
-        } else {
-            printf("Sisa kilometer  : %d km\n", batas - km);
-            printf("Status          : MASIH AMAN\n");
-        }
-
-        printf("Estimasi biaya  : Rp%d - Rp%d\n",
-               hargaMin[kendaraan][jenisServis],
-               hargaMax[kendaraan][jenisServis]);
-
-        printf("\nApakah ingin memeriksa kendaraan lain?\n");
-        printf("1. Ya\n");
-        printf("2. Tidak\n");
-        printf("Pilihan: ");
-        scanf("%d", &ulang);
-
-        while (ulang < 1 || ulang > 2) {
-            printf("Pilihan tidak valid! Pilih 1 atau 2: ");
-            scanf("%d", &ulang);
-        }
-
-    } while (ulang == 1);
-
-    printf("\nTerima kasih telah menggunakan program!\n");
-
-    return 0;
+    printf("\nData berhasil dimasukkan!\n");
 }
+
+void tampilkanData(int id[], int kendaraan[], int servis[],
+                   int penggunaan[], int km[], int batas[],
+                   int hargaMin[], int hargaMax[], int jumlah) {
+
+    int i, sisa;
+
+    if (jumlah == 0) {
+        printf("\nBelum ada data kendaraan!\n");
+        return;
+    }
+
+    for (i = 0; i < jumlah; i++) {
+        sisa = batas[i] - km[i];
+
+        printf("\n===== DATA KENDARAAN =====\n");
+        printf("ID Kendaraan       : %d\n", id[i]);
+        printf("Jenis Kendaraan    : %s\n",
+               kendaraan[i] == 1 ? "Motor" : "Mobil");
+        printf("Jenis Servis       : %s\n",
+               servis[i] == 1 ? "Ganti Oli" : "Servis Mesin");
+
+        if (penggunaan[i] == 1)
+            printf("Penggunaan         : Perjalanan jauh setiap hari\n");
+        else if (penggunaan[i] == 2)
+            printf("Penggunaan         : Perjalanan dekat setiap hari\n");
+        else
+            printf("Penggunaan         : Jarang digunakan\n");
+
+        printf("Kilometer Terakhir : %d km\n", km[i]);
+        printf("Jadwal Servis      : %d km\n", batas[i]);
+        printf("Sisa Jarak         : %d km\n", sisa);
+        printf("Status             : %s\n",
+               sisa > 0 ? "MASIH AMAN" : "SEGERA DISERVIS");
+        printf("Estimasi Biaya     : Rp%d - Rp%d\n",
+               hargaMin[i], hargaMax[i]);
+    }
+}
+
+int cariData(int id[], int jumlah) {
+    int cari, i;
+
+    if (jumlah == 0) {
+        printf("\nBelum ada data kendaraan!\n");
+        return -1;
+    }
+
+    printf("\nMasukkan ID kendaraan : ");
+    scanf("%d", &cari);
+
+    for (i = 0; i < jumlah; i++) {
+        if (id[i] == cari)
+            return i;
+    }
+
+    return -1;
+}
+
+void sortingData(int id[], int kendaraan[], int servis[],
+                 int penggunaan[], int km[], int batas[],
+                 int hargaMin[], int hargaMax[], int jumlah) {
+
+    int i, j, temp;
+
+    for (i = 0; i < jumlah - 1; i++) {
+        for (j = 0; j < jumlah - i - 1; j++) {
+
+            if (batas[j] > batas[j + 1]) {
+
+                temp = id[j];
+                id[j] = id[j + 1];
+                id[j + 1] = temp;
+
+                temp = batas[j];
+                batas[j] = batas[j + 1];
+                batas[j + 1] = temp;
+
+                temp = kendaraan[j];
+                kendaraan[j] = kendaraan[j + 1];
+                kendaraan[j + 1] = temp;
+
+                temp = servis[j];
+                servis[j] = servis[j + 1];
+                servis[j + 1] = temp;
+
+                temp = penggunaan[j];
+                penggunaan[j] = penggunaan[j + 1];
+                penggunaan[j + 1] = temp;
+
+                temp = km[j];
+                km[j] = km[j + 1];
+                km[j + 1] = temp;
+
+                temp = hargaMin[j];
+                hargaMin[j] = hargaMin[j + 1];
+                hargaMin[j + 1] = temp;
+
+                temp = hargaMax[j];
+                hargaMax[j] = hargaMax[j + 1];
+                hargaMax[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("\nData berhasil diurutkan!\n");
+}
+
