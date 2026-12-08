@@ -4,7 +4,7 @@
 
 Flowchart menggambarkan alur kerja program Sistem Pengingat Servis Kendaraan, mulai dari menu utama hingga pengguna memilih untuk keluar dari program.
 
-[Flowchart]
+[Flowchart](./image/image.png)
 
 ## 2. Rancangan Data
 
