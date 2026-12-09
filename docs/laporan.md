@@ -1,91 +1,85 @@
 # LAPORAN PROJECT
-## SISTEM PENGINGAT SERVIS KENDARAAN
+# SISTEM PENGINGAT SERVIS KENDARAAN
 
-### 1. Pendahuluan
+## 1. Analisis Masalah
 
-#### 1.1 Latar Belakang
-Kendaraan pribadi membutuhkan perawatan secara berkala agar kondisinya tetap terjaga. Namun, pemilik kendaraan terkadang lupa kapan terakhir kali melakukan servis sehingga dapat terlambat melakukan perawatan.
+Kendaraan pribadi membutuhkan perawatan secara berkala agar kondisi dan kinerjanya tetap terjaga. Salah satu bentuk perawatan tersebut adalah mengganti oli dan melakukan servis mesin.
 
-Berdasarkan permasalahan tersebut, dibuat program Sistem Pengingat Servis Kendaraan menggunakan bahasa C. Program ini dirancang untuk membantu pemilik kendaraan mencatat informasi servis dan memperkirakan jadwal servis berikutnya.
+Namun, pemilik kendaraan terkadang lupa kapan terakhir kali melakukan servis. Hal ini dapat menyebabkan keterlambatan perawatan karena tidak adanya pencatatan yang teratur mengenai informasi servis kendaraan.
 
-#### 1.2 Tujuan Project
-Tujuan pembuatan program ini adalah:
-1. Membantu mencatat informasi servis kendaraan.
-2. Menghitung perkiraan batas servis berikutnya.
-3. Memudahkan pencarian data kendaraan.
-4. Mengurutkan data berdasarkan batas servis.
-5. Memberikan informasi perkiraan biaya servis.
+Permasalahan tersebut menjadi dasar pembuatan program Sistem Pengingat Servis Kendaraan. Program ini ditujukan untuk membantu pemilik kendaraan pribadi, baik sepeda motor maupun mobil, dalam mencatat informasi servis dan memperkirakan batas servis berikutnya.
 
-#### 1.3 Calon Pengguna
-Program ini ditujukan kepada pemilik kendaraan pribadi, baik sepeda motor maupun mobil.
+## 2. Bukti Empathize
 
-### 2. Analisis Masalah dan Solusi
+Permasalahan ini diangkat berdasarkan pengalaman dan pengamatan terhadap penggunaan kendaraan pribadi di lingkungan keluarga.Dimana orang tua saya, pernah lupa kapan terakhir kali servis kendaraan.
 
-#### 2.1 Analisis Masalah
-Permasalahan utama yang diangkat adalah pemilik kendaraan sering lupa kapan terakhir melakukan servis. Hal tersebut dapat menyebabkan pemilik kendaraan terlambat melakukan perawatan.
+Pengamatan tersebut menjadi dasar untuk menentukan kebutuhan program, yaitu pencatatan kendaraan, perhitungan batas servis, pencarian data, dan pengurutan data kendaraan.
 
-#### 2.2 Bukti Pengamatan (Empathize)
-[Masukkan pengalaman pribadi atau hasil pengamatan mengenai masalah lupa jadwal servis kendaraan. Jelaskan siapa yang mengalami dan bagaimana masalah tersebut terjadi.]
+## 3. Solusi dan Batasan
 
-#### 2.3 Solusi yang Ditawarkan
-Solusi yang ditawarkan adalah program berbasis terminal yang dapat menyimpan data kendaraan selama program berjalan. Program menghitung perkiraan batas servis berikutnya berdasarkan jenis kendaraan, jenis servis, pola penggunaan, dan kilometer terakhir servis.
+Solusi yang ditawarkan adalah membuat program Sistem Pengingat Servis Kendaraan menggunakan bahasa pemrograman C. Program dijalankan melalui terminal dan menyediakan beberapa fitur untuk membantu pengelolaan informasi servis kendaraan.
 
-Program juga menyediakan fitur pencarian, pengurutan data, serta perkiraan biaya servis.
+Fitur yang tersedia dalam program meliputi:
 
-#### 2.4 Batasan Program
-Batasan program meliputi:
-1. Kendaraan yang didata hanya sepeda motor dan mobil.
-2. Jenis servis yang tersedia adalah ganti oli dan servis mesin.
-3. Perhitungan menggunakan interval servis yang telah ditentukan dalam program.
-4. Biaya servis merupakan perkiraan, bukan harga pasti bengkel.
-5. Data hanya tersimpan selama program berjalan dan tidak disimpan secara permanen.
+| No. | Fitur | Kegunaan |
+|---|---|---|
+| 1 | Masukkan Data Kendaraan | Memasukkan informasi kendaraan dan servis terakhir. |
+| 2 | Tampilkan Semua Data | Menampilkan seluruh data kendaraan yang telah dimasukkan. |
+| 3 | Urutkan Data Kendaraan | Mengurutkan kendaraan berdasarkan batas servis berikutnya. |
+| 4 | Cari Data Kendaraan | Mencari informasi kendaraan berdasarkan ID. |
+| 5 | Keluar | Mengakhiri program. |
 
-### 3. Perancangan dan Implementasi Program
+Program memiliki beberapa batasan, yaitu jenis kendaraan hanya motor dan mobil, jenis servis hanya ganti oli dan servis mesin, serta pola penggunaan dibagi menjadi perjalanan jauh setiap hari, perjalanan dekat setiap hari, dan jarang digunakan.
 
-#### 3.1 Rancangan Data
-Program menggunakan array satu dimensi untuk menyimpan data kendaraan dengan kapasitas maksimal 100 data.
+Perhitungan interval servis menggunakan nilai yang telah ditentukan di dalam program. Estimasi biaya juga merupakan perkiraan, bukan harga pasti dari bengkel.
 
-Data yang disimpan meliputi ID kendaraan, jenis kendaraan, jenis servis, pola penggunaan, kilometer terakhir servis, batas servis berikutnya, serta perkiraan biaya minimum dan maksimum.
+## 4. Rancangan Data dan Pembagian Fungsi
 
-#### 3.2 Pembagian Fungsi
-Program memiliki beberapa fungsi utama:
-1. `hitungBatas()` untuk menghitung perkiraan batas servis berikutnya.
-2. `inputData()` untuk memasukkan data kendaraan.
-3. `tampilkanData()` untuk menampilkan seluruh data kendaraan.
-4. `cariData()` untuk mencari kendaraan berdasarkan ID.
-5. `sortingData()` untuk mengurutkan data kendaraan.
+Program menggunakan array dengan kapasitas maksimal 100 data kendaraan. Setiap indeks pada array mewakili satu data kendaraan yang sama.
 
-Fungsi `main()` digunakan untuk mengatur menu dan jalannya program.
+Berikut variabel dan array yang digunakan:
 
-#### 3.3 Algoritma Program
-Program dimulai dengan menampilkan menu utama. Pengguna dapat memilih untuk memasukkan data, menampilkan data, mengurutkan data, mencari data, atau keluar dari program.
+| Variabel | Kegunaan |
+|---|---|
+| `id[]` | Menyimpan ID kendaraan. |
+| `kendaraan[]` | Menyimpan jenis kendaraan. |
+| `servis[]` | Menyimpan jenis servis. |
+| `penggunaan[]` | Menyimpan pola penggunaan kendaraan. |
+| `km[]` | Menyimpan kilometer terakhir servis. |
+| `batas[]` | Menyimpan perkiraan batas servis berikutnya. |
+| `hargaMin[]` | Menyimpan estimasi biaya minimum. |
+| `hargaMax[]` | Menyimpan estimasi biaya maksimum. |
+| `jumlah` | Menghitung jumlah data kendaraan. |
 
-Setiap pilihan akan menjalankan fungsi yang sesuai. Menu akan terus ditampilkan sampai pengguna memilih keluar.
+Untuk membagi proses program, digunakan lima fungsi buatan sendiri dan satu fungsi utama. Pembagian fungsi tersebut adalah:
 
-#### 3.4 Algoritma Sorting
-Program menggunakan algoritma Bubble Sort untuk mengurutkan data kendaraan berdasarkan batas servis berikutnya. Pengurutan dilakukan secara menaik sehingga data dengan batas servis lebih kecil ditampilkan lebih dahulu.
+| Fungsi | Kegunaan |
+|---|---|
+| `hitungBatas()` | Menghitung perkiraan batas servis berikutnya berdasarkan jenis kendaraan, jenis servis, pola penggunaan, dan kilometer terakhir. |
+| `inputData()` | Memasukkan data kendaraan serta menentukan estimasi biaya servis. |
+| `tampilkanData()` | Menampilkan informasi kendaraan yang telah dimasukkan. |
+| `cariData()` | Mencari data kendaraan berdasarkan ID. |
+| `sortingData()` | Mengurutkan data kendaraan berdasarkan batas servis. |
+| `main()` | Mengatur menu utama dan jalannya program. |
 
-#### 3.5 Algoritma Searching
-Program menggunakan Linear Search untuk mencari data kendaraan berdasarkan ID. Pencarian dilakukan dengan memeriksa data satu per satu sampai ID yang dicari ditemukan atau seluruh data selesai diperiksa.
+## 5. Pemilihan Algoritma Sorting dan Searching
 
-### 4. Hasil dan Pengujian
+Dalam program ini digunakan dua algoritma, yaitu Bubble Sort dan Linear Search.
 
-#### 4.1 Hasil Implementasi
-[Jelaskan hasil program setelah dijalankan. Kamu dapat menyertakan screenshot tampilan menu, input data, hasil pencarian, dan hasil pengurutan.]
+Bubble Sort digunakan untuk mengurutkan data kendaraan berdasarkan batas servis berikutnya secara menaik. Prosesnya dilakukan dengan membandingkan dua data yang berdekatan. Apabila urutannya tidak sesuai, kedua data akan ditukar. Proses tersebut dilakukan berulang sampai data terurut.
 
-#### 4.2 Hasil Pengujian
-[Masukkan ringkasan hasil pengujian dari dokumen `pengujian.md`.]
+Ketika pertukaran dilakukan, seluruh array yang berhubungan dengan data kendaraan juga ikut ditukar agar informasi setiap kendaraan tidak tertukar.
 
-#### 4.3 Analisis Hasil Pengujian
-[Jelaskan apakah seluruh fitur berjalan sesuai harapan. Jika terdapat kesalahan, jelaskan kendala dan perbaikannya.]
+Sementara itu, Linear Search digunakan untuk mencari data kendaraan berdasarkan ID. Proses pencarian dilakukan dengan memeriksa ID satu per satu dari awal hingga data ditemukan atau seluruh data selesai diperiksa.
 
-### 5. Kesimpulan dan Pengembangan
+Kedua algoritma tersebut dipilih karena proses penerapannya cukup sederhana dan sesuai dengan materi pemrograman yang digunakan dalam project ini.
 
-#### 5.1 Kesimpulan
-[Tuliskan kesimpulan mengenai hasil pembuatan program dan manfaatnya dalam membantu mengingat jadwal servis kendaraan.]
+## 6. Hasil Pengujian
 
-#### 5.2 Saran Pengembangan
-[Berikan saran pengembangan, misalnya penyimpanan data permanen, pengingat berdasarkan tanggal, atau penyesuaian interval servis.]
+Hasil pengujian program secara lengkap dapat dilihat pada [tabel pengujian](./pengujian.md).
 
-### 6. Daftar Pustaka
-[Cantumkan sumber belajar, referensi, atau dokumentasi yang benar-benar digunakan dalam pembuatan program.]
+## 7. Kesimpulan dan Pengembangan
+
+Program menyediakan fitur untuk memasukkan data kendaraan, menampilkan informasi servis, menghitung perkiraan batas servis berikutnya, mengurutkan data menggunakan Bubble Sort, serta mencari data menggunakan Linear Search.
+
+Meskipun demikian, program masih memiliki beberapa keterbatasan. Pengembangan selanjutnya dapat dilakukan dengan menambahkan, fitur pengubahan dan penghapusan data, pengingat berdasarkan tanggal, serta perhitungan jadwal servis yang lebih fleksibel sesuai rekomendasi pabrikan kendaraan.
