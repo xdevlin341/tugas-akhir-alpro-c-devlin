@@ -98,6 +98,12 @@ Pengguna dapat memilih menu sesuai kebutuhan untuk memasukkan, melihat, mengurut
 - [Catatan Proses](docs/catatan-proses.md)
 - [Pernyataan Penggunaan AI](docs/penggunaan-ai.md)
 
-## 10. Video Presentasi
+## 11. Video Presentasi
 
 [Vidio Penjelasan](https://drive.google.com/file/d/1U0fngQhTNicfhWIlsMwMzuKNa_MC2y7Z/view?usp=drive_link)
+
+## 12. Keterbatasan Program Dan Sumber Pustaka
+
+* Program dibatasi untuk pengelolaan kendaraan motor dan mobil dengan dua jenis servis, yaitu ganti oli dan servis mesin. Perhitungan jadwal servis menggunakan interval kilometer yang telah ditentukan berdasarkan jenis kendaraan dan kategori penggunaannya. Estimasi biaya hanya berupa perkiraan, bukan harga pasti dari bengkel. Di program ini juga hanya kilometer motor saat servis dilakukan. Data hanya tersimpan selama program dijalankan.
+
+* `<stdio.h>` (Pustaka standar bahasa C untuk operasi input dan output).
