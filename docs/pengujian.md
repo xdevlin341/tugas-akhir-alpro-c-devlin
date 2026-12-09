@@ -19,6 +19,17 @@ Pengujian dilakukan menggunakan beberapa skenario berikut.
 
 ## 3. Tabel Hasil Pengujian
 
+| ID Kendaraan | Jenis Kendaraan | Jenis Servis | Penggunaan | Kilometer Terakhir | Jadwal Servis | Sisa Jarak | Status | Estimasi Biaya |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | Motor | Ganti Oli | Perjalanan jauh setiap hari | 75000 km | 77000 km | 2000 km | MASIH AMAN | Rp75000 - Rp150000 |
+| 2 | Motor | Ganti Oli | Perjalanan jauh setiap hari | 275067 km | 277067 km | 2000 km | MASIH AMAN | Rp75000 - Rp150000 |
+| 3 | Motor | Ganti Oli | Perjalanan dekat setiap hari | 660004 km | 663004 km | 3000 km | MASIH AMAN | Rp75000 - Rp150000 |
+| 4 | Motor | Ganti Oli | Perjalanan jauh setiap hari | 25069 km | 27069 km | 2000 km | MASIH AMAN | Rp75000 - Rp150000 |
+| 5 | Motor | Ganti Oli | Perjalanan jauh setiap hari | 9020 km | 11020 km | 2000 km | MASIH AMAN | Rp75000 - Rp150000 |
+
+Pengujian di atas saya lakukan kepada teman teman saya, yaitu Mahasiswa UPI Kampus Di Purwakarta
+
+
 
 ## 4. Kesimpulan Pengujian
 
