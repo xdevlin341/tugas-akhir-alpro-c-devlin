@@ -53,10 +53,10 @@ Estimasi biaya ditentukan berdasarkan kombinasi jenis kendaraan dan jenis servis
 
 | Kendaraan | Jenis Servis | Estimasi Biaya |
 |---|---|---|
-| Motor | Ganti Oli | Rp70.000–Rp100.000 |
-| Motor | Servis Mesin | Rp100.000–Rp250.000 |
+| Motor | Ganti Oli | Rp75.000–Rp150.000 |
+| Motor | Servis Mesin | Rp300.000–Rp1.000.000 |
 | Mobil | Ganti Oli | Rp250.000–Rp500.000 |
-| Mobil | Servis Mesin | Rp300.000–Rp800.000 |
+| Mobil | Servis Mesin | Rp300.000–Rp3.500.000 |
 
 ## 3. Daftar Fungsi
 
@@ -74,6 +74,101 @@ Fungsi `main()` berfungsi sebagai pengendali utama program yang menampilkan menu
 
 ## 4. Kode Non Final
 ```c
+#include <stdio.h>
+
+void menuKendaraan() {
+    printf("\n===== PILIH KENDARAAN =====\n");
+    printf("1. Motor\n");
+    printf("2. Mobil\n");
+    printf("Pilih kendaraan: ");
+}
+
+void menuPenggunaan() {
+    printf("\n===== POLA PENGGUNAAN KENDARAAN =====\n");
+    printf("1. Setiap hari, perjalanan jauh\n");
+    printf("2. Setiap hari, perjalanan dekat\n");
+    printf("3. Jarang digunakan\n");
+    printf("Pilih pola penggunaan: ");
+}
+
+int hitungServis(int kendaraan, int penggunaan) {
+    int servis[2][3] = {
+        {1, 2, 3},  // Motor
+        {3, 6, 6}   // Mobil
+    };
+
+    return servis[kendaraan][penggunaan];
+}
+
+void tampilkanHasil(int kendaraan, int penggunaan, int interval) {
+
+    printf("\n===== HASIL REKOMENDASI SERVIS =====\n");
+
+    if (kendaraan == 0) {
+        printf("Jenis kendaraan : Motor\n");
+    } else {
+        printf("Jenis kendaraan : Mobil\n");
+    }
+
+    if (penggunaan == 0) {
+        printf("Penggunaan      : Setiap hari, perjalanan jauh\n");
+    } else if (penggunaan == 1) {
+        printf("Penggunaan      : Setiap hari, perjalanan dekat\n");
+    } else {
+        printf("Penggunaan      : Jarang digunakan\n");
+    }
+
+    printf("Interval servis : Setiap %d bulan\n", interval);
+}
+
+int main() {
+
+    int kendaraan, penggunaan, interval;
+    int ulang;
+
+    do {
+
+        menuKendaraan();
+        scanf("%d", &kendaraan);
+
+        while (kendaraan < 1 || kendaraan > 2) {
+            printf("Pilihan tidak valid! Pilih 1 atau 2: ");
+            scanf("%d", &kendaraan);
+        }
+
+        kendaraan = kendaraan - 1;
+
+        menuPenggunaan();
+        scanf("%d", &penggunaan);
+
+        while (penggunaan < 1 || penggunaan > 3) {
+            printf("Pilihan tidak valid! Pilih 1 sampai 3: ");
+            scanf("%d", &penggunaan);
+        }
+
+        penggunaan = penggunaan - 1;
+
+        interval = hitungServis(kendaraan, penggunaan);
+
+        tampilkanHasil(kendaraan, penggunaan, interval);
+
+        printf("\nApakah ingin menghitung kendaraan lain?\n");
+        printf("1. Ya\n");
+        printf("2. Tidak\n");
+        printf("Pilihan: ");
+        scanf("%d", &ulang);
+
+        while (ulang < 1 || ulang > 2) {
+            printf("Pilihan tidak valid! Pilih 1 atau 2: ");
+            scanf("%d", &ulang);
+        }
+
+    } while (ulang == 1);
+
+    printf("\nTerima kasih telah menggunakan program ini!\n");
+
+    return 0;
+}
 
 ```
 
