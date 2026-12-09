@@ -100,4 +100,4 @@ Pengguna dapat memilih menu sesuai kebutuhan untuk memasukkan, melihat, mengurut
 
 ## 10. Video Presentasi
 
-[Vidio Penjelasan] (https://drive.google.com/file/d/1U0fngQhTNicfhWIlsMwMzuKNa_MC2y7Z/view?usp=drive_link)
+[Vidio Penjelasan](https://drive.google.com/file/d/1U0fngQhTNicfhWIlsMwMzuKNa_MC2y7Z/view?usp=drive_link)
